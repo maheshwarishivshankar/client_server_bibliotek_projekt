@@ -3,7 +3,7 @@ package complitebuild;
 import java.time.LocalDate;
 
 public class Loan {
-    private  Book book;
+    private  Media media;
     private String borrower;
     private LocalDate borrowOn ;
     private LocalDate dueDate;
@@ -33,6 +33,6 @@ public class Loan {
     @Override
     public String toString() {
 
-        return book.getTitle() + "lånades av" + borrower + "åter senast" + dueDate;
+        return media.getTitle() + "lånades av" + borrower + "åter senast" + dueDate;
     }
 }

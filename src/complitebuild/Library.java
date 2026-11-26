@@ -8,26 +8,26 @@ public class Library {
     private static final Logger logger =Logger.getLogger(Library.class.getName());
 
     private List<Media> medias= new ArrayList<>();
-    private Map<String, Media> booksById = new HashMap<>();
+    private Map<String, Media> mediaById = new HashMap<>();
     private List<Loan> loanHistory = new ArrayList<>();
 
     public boolean addMedia(Media media) {
-        if(booksById.containsKey(media.getId())) {
+        if(mediaById.containsKey(media.getId())) {
            return false;
         }
         medias.add(media);
-        booksById.put(media.getId(), medias);
+        mediaById.put(media.getId(), media);
         return true;
     }
 
-    public Book getById(String id) {
-        return booksById.get(id);
+    public Media getById(String id) {
+        return mediaById.get(id);
     }
 
-    public List<Book> getSorted() {
-        List<Book> sortedBooks = new ArrayList<>(medias);
-        Collections.sort(sortedBooks);
-        return sortedBooks;
+    public List<Media> getSorted() {
+        List<Media> sorted = new ArrayList<>(medias);
+        Collections.sort(sorted);
+        return sorted;
     }
 
     public  Set<String> getBorrowers() {
@@ -39,15 +39,17 @@ public class Library {
     }
 
     public boolean borrow(String id, String borrower) {
-        Book book = (id);
-        if(book == null) {
-
+        Media media = mediaById.get(id);
+        if(media == null) {
+            logger.info("Book not found");
             return false;
         }
-        if (!book.borrow()){
+        if (!media.borrow()){
+            logger.info("Book already borrowed");
             return false;
         }
-        Loan loan = new Loan(book,borrower);
+        logger.info(borrower+ "lånade " + media.getTitle());
+        Loan loan = new Loan(media,borrower);
         loanHistory.add(loan);
         return true;
     }

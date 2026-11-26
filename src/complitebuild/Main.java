@@ -1,5 +1,8 @@
 package complitebuild;
 
+import static complitebuild.Utility.showCatalog;
+import static complitebuild.Utility.showPrints;
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
@@ -23,26 +26,20 @@ public class Main {
         Library library = new Library();
 
 
-        library.addBook(new Book("1","Pippi långstrump",1945 ,"Astrid Lindgren"));
-        library.addBook(new Book("2","Pippi långstrump",1945,"Astrid Lindgren"));
-        library.addBook(new Book("3","Sagan om ringen",1950,"Tolkien"));
-        library.addBook(new Book("4","Pippi långstrump",1945,"Astrid Lindgren"));
-        library.addBook(new Book("5","Javautvekling",1980,"Yahya"));
+        library.addMedia(new Book("1","Pippi långstrump",1945 ,"Astrid Lindgren"));
+        library.addMedia(new Book("2","Pippi långstrump",1945,"Astrid Lindgren"));
+        library.addMedia(new Book("3","Sagan om ringen",1950,"Tolkien"));
+        library.addMedia(new Book("4","Pippi långstrump",1945,"Astrid Lindgren"));
+        library.addMedia(new Book("5","Javautvekling",1980,"Yahya"));
 
         System.out.println("Katalog före lån");
         showCatalog(library);
         showPrints(library);
 
-        System.out.println("Lån lyckades" + library.borrow("1","Maahi"));
-        System.out.println("Lån lyckades" + library.borrow("2","Asuka"));
-        System.out.println("Lån lyckades" + library.borrow("3","Shreeja"));
 
-        System.out.println(" Alla lånetagare"+ library.getBorrowers());
 
         System.out.println("Katalog efter lån");
-        for (Book book : library.getSorted()) {
-            System.out.println(book);
-        }
+        showCatalog(library);
 
 
 
